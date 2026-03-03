@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS smart_job_portal;
+USE smart_job_portal;
+
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL,
+    approved BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(120) NOT NULL,
+    description TEXT NOT NULL,
+    location VARCHAR(100) NOT NULL,
+    skills VARCHAR(255) NOT NULL,
+    employer_id BIGINT NOT NULL,
+    approved BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at DATETIME NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    job_id BIGINT NOT NULL,
+    candidate_id BIGINT NOT NULL,
+    resume_path VARCHAR(300) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    applied_at DATETIME NOT NULL
+);
