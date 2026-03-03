@@ -1,0 +1,44 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: smartjob-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: smart_job_portal
+    ports:
+      - "3306:3306"
+    volumes:
+      - ../mysql/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql
+
+  auth-service:
+    build: ../backend/auth-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/smart_job_portal
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on: [mysql]
+    ports: ["8081:8081"]
+
+  job-service:
+    build: ../backend/job-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/smart_job_portal
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on: [mysql]
+    ports: ["8082:8082"]
+
+  application-service:
+    build: ../backend/application-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/smart_job_portal
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on: [mysql]
+    ports: ["8083:8083"]
+
+  api-gateway:
+    build: ../backend/api-gateway
+    depends_on: [auth-service, job-service, application-service]
+    ports: ["8080:8080"]
